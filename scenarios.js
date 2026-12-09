@@ -218,6 +218,10 @@ const MISSIONS = [
   },
 ];
 
+// Other lines the app speaks (also recorded).
+const CELEBRATE_LINE = "Hooray! Super Lilah saved the day!";
+const EXTRA_LINES = [CELEBRATE_LINE];
+
 // ---- builder (no need to edit below) ----
 
 function fill(template, words) {
@@ -237,6 +241,31 @@ function makeScenario() {
     text: fill(pick(mission.say), words),
     hint: fill(mission.hint, words),
   };
+}
+
+// Short stable id for a line of text; audio clips are saved as audio/<id>.mp3.
+function audioId(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36);
+}
+
+// Every possible line (scenarios + mission hints). Used by tools/record.mjs.
+function allLines() {
+  const lines = new Set();
+  const base = { friend: [...new Set(FRIENDS)], room: ROOMS, spot: SPOTS };
+  for (const m of MISSIONS) {
+    const lists = { ...base, ...(m.extra || {}) };
+    for (const t of [...m.say, m.hint]) {
+      const keys = [...new Set([...t.matchAll(/\{(\w+)\}/g)].map((x) => x[1]))];
+      const expand = (i, words) => {
+        if (i === keys.length) return lines.add(fill(t, words));
+        for (const w of lists[keys[i]]) expand(i + 1, { ...words, [keys[i]]: w });
+      };
+      expand(0, {});
+    }
+  }
+  return [...lines];
 }
 
 // Count unique scenario texts (for the "N adventures" badge).
