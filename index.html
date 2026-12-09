@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Lilah to the Rescue!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦸‍♀️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff4fa3;
+    --hot: #e6007e;
+    --lav: #b98cff;
+    --purple: #6a2bd9;
+    --gold: #ffd23f;
+    --ink: #3b0a55;
+    --cream: #fff7fb;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Fredoka", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 20% 15%, #ffe1f0 0 18%, transparent 40%),
+      radial-gradient(circle at 85% 80%, #e7d8ff 0 20%, transparent 45%),
+      linear-gradient(160deg, #ffc2e2 0%, #f3c6ff 50%, #c9b2ff 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* comic halftone dots */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.55) 2px, transparent 2.5px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, #000, transparent 70%);
+  }
+
+  .sparkles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .sparkles span {
+    position: absolute; font-size: 22px; opacity: .8;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100% { transform: scale(.7) rotate(0); opacity: .4 } 50% { transform: scale(1.15) rotate(20deg); opacity: 1 } }
+
+  main {
+    position: relative;
+    max-width: 900px; margin: 0 auto; padding: 28px 16px 40px; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+  }
+
+  header { text-align: center; }
+  .emblem {
+    width: 92px; height: 92px; margin: 0 auto 6px;
+    display: grid; place-items: center;
+    background: var(--gold);
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    font-family: "Luckiest Guy", cursive; font-size: 40px; color: var(--hot);
+    padding-top: 10px;
+    filter: drop-shadow(3px 4px 0 var(--purple));
+    animation: bob 2.6s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
+
+  h1 {
+    margin: 0;
+    font-family: "Luckiest Guy", cursive; font-weight: 400;
+    font-size: clamp(44px, 10vw, 84px); line-height: .95; letter-spacing: 1px;
+    color: #fff;
+    -webkit-text-stroke: 3px var(--hot);
+    paint-order: stroke fill;
+    text-shadow: 5px 5px 0 var(--purple);
+    transform: rotate(-2deg);
+  }
+  .ribbon {
+    display: inline-block; margin-top: 12px;
+    background: var(--hot); color: #fff;
+    font-family: "Luckiest Guy", cursive; font-size: clamp(20px, 4.5vw, 30px); letter-spacing: 1px;
+    padding: 8px 26px 4px;
+    clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+    transform: rotate(1.5deg);
+  }
+
+  /* the scenario card: comic burst */
+  .stage { position: relative; width: 100%; display: grid; place-items: center; padding: 56px 0; isolation: isolate; }
+  .burst {
+    position: absolute; inset: 0; margin: auto; width: min(820px, 100%); z-index: -1;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 57% 13%, 70% 3%, 72% 18%, 88% 12%, 83% 28%, 100% 30%, 89% 42%, 99% 56%, 85% 61%, 92% 78%, 75% 75%, 72% 93%, 60% 82%, 50% 100%, 41% 83%, 27% 95%, 26% 77%, 9% 82%, 15% 64%, 0% 56%, 11% 44%, 1% 29%, 18% 27%, 13% 10%, 30% 17%, 33% 2%, 43% 14%);
+    opacity: .9;
+    transition: transform .4s cubic-bezier(.3,1.6,.5,1);
+  }
+  .card {
+    position: relative; z-index: 1;
+    width: min(660px, 86%);
+    background: var(--cream);
+    border: 5px solid var(--ink);
+    border-radius: 28px;
+    box-shadow: 8px 8px 0 var(--purple);
+    padding: 22px 24px 24px;
+    text-align: center;
+  }
+  .card .ohno {
+    font-family: "Luckiest Guy", cursive; font-size: 22px; letter-spacing: 2px;
+    color: var(--hot); margin-bottom: 4px;
+  }
+  .card .emoji { font-size: clamp(72px, 12vw, 110px); line-height: 1.1; }
+  .card .text { font-size: clamp(24px, 5vw, 42px); font-weight: 700; line-height: 1.2; margin: 8px 0 12px; }
+  .card .hint {
+    display: inline-block; font-size: clamp(16px, 2.5vw, 20px); font-weight: 500;
+    background: #f1e6ff; color: var(--purple);
+    border-radius: 999px; padding: 6px 14px;
+  }
+  .pop { animation: pop .45s cubic-bezier(.3,1.7,.5,1); }
+  @keyframes pop { 0% { transform: scale(.6) rotate(-6deg); opacity: 0 } 100% { transform: none; opacity: 1 } }
+  .burst.spin { transform: rotate(8deg) scale(1.06); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  button {
+    font-family: "Luckiest Guy", cursive; letter-spacing: 1px;
+    border: 4px solid var(--ink); border-radius: 999px; cursor: pointer;
+    box-shadow: 0 7px 0 var(--ink);
+    transition: transform .08s, box-shadow .08s;
+  }
+  button:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ink); }
+  button:focus-visible { outline: 4px solid var(--gold); outline-offset: 4px; }
+  .go {
+    font-size: clamp(28px, 6vw, 40px); padding: 18px 40px 12px;
+    color: #fff; background: linear-gradient(180deg, #ff6fb5, var(--hot));
+  }
+  .done { font-size: 22px; padding: 14px 24px 9px; background: var(--gold); color: var(--ink); }
+  .speak { font-size: 22px; padding: 12px 18px 8px; background: #fff; color: var(--ink); }
+
+  footer { font-size: 14px; color: var(--purple); opacity: .8; text-align: center; }
+  kbd { font-family: inherit; background: #fff8; border-radius: 6px; padding: 1px 6px; }
+
+  .confetti { position: fixed; top: -20px; font-size: 26px; pointer-events: none; animation: fall linear forwards; z-index: 10; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <div class="emblem" aria-hidden="true">L</div>
+    <h1>Super Lilah</h1>
+    <div class="ribbon">to the rescue!</div>
+  </header>
+
+  <div class="stage">
+    <div class="burst" id="burst" aria-hidden="true"></div>
+    <div class="card" id="card" aria-live="polite">
+      <div class="ohno" id="ohno">Ready, hero?</div>
+      <div class="emoji" id="emoji">🦸‍♀️</div>
+      <div class="text" id="text">Press the button to find out what happened!</div>
+      <div class="hint" id="hint">Super Lilah is ready!</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="go" id="go">What happened?!</button>
+  </div>
+  <div class="controls">
+    <button class="done" id="done">⭐ Mission done!</button>
+    <button class="speak" id="speak" aria-label="Read it out loud">🔊</button>
+  </div>
+
+  <footer><span id="count"></span> · press <kbd>space</kbd> for a new one</footer>
+</main>
+
+<script src="scenarios.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const recent = [];
+  let current = null;
+
+  $("count").textContent = `${countScenarios().toLocaleString()} adventures`;
+
+  // background sparkles
+  const glyphs = ["✨", "⭐", "💖", "🌟", "💜"];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement("span");
+    s.textContent = glyphs[i % glyphs.length];
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 3) + "s";
+    $("sparkles").appendChild(s);
+  }
+
+  function next() {
+    // avoid repeating anything from the last 40 picks
+    let s, tries = 0;
+    do { s = makeScenario(); } while (recent.includes(s.text) && ++tries < 50);
+    recent.push(s.text);
+    if (recent.length > 40) recent.shift();
+    current = s;
+
+    $("ohno").textContent = "🚨 Emergency! 🚨";
+    $("emoji").textContent = s.emoji;
+    $("text").textContent = s.text;
+    $("hint").textContent = "Mission: " + s.hint;
+
+    const card = $("card");
+    card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
+    $("burst").classList.toggle("spin");
+  }
+
+  function celebrate() {
+    const bits = ["⭐", "💖", "🌟", "✨", "🦸‍♀️", "🎉", "💜"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.textContent = bits[i % bits.length];
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.animationDuration = (1.8 + Math.random() * 1.8) + "s";
+      c.style.animationDelay = (Math.random() * .4) + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4500);
+    }
+    $("ohno").textContent = "You did it!";
+    $("emoji").textContent = "🏆";
+    $("text").textContent = "Super Lilah saved the day!";
+    $("hint").textContent = "Thank you, Super Lilah! 💖";
+    say("Hooray! Super Lilah saved the day!");
+  }
+
+  function say(text) {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.95; u.pitch = 1.2;
+    speechSynthesis.speak(u);
+  }
+
+  $("go").addEventListener("click", next);
+  $("done").addEventListener("click", celebrate);
+  $("speak").addEventListener("click", () => say(current ? current.text : $("text").textContent));
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "BUTTON") return; // let focused buttons handle their own keys
+    if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); next(); }
+  });
+</script>
+</body>
+</html>
