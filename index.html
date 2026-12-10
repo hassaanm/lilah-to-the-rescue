@@ -6,188 +6,39 @@
 <meta name="theme-color" content="#ffc2e2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Super Lilah">
+<meta name="apple-mobile-web-app-title" content="To the Rescue">
 <link rel="apple-touch-icon" href="icon.png">
-<title>Super Lilah to the Rescue!</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦸‍♀️</text></svg>">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="icon.png">
+<title>To the Rescue!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --pink: #ff4fa3;
-    --hot: #e6007e;
-    --lav: #b98cff;
-    --purple: #6a2bd9;
-    --gold: #ffd23f;
-    --ink: #3b0a55;
-    --cream: #fff7fb;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { background: #e9cfff; } /* shows only during the iOS overscroll bounce */
-  body {
-    margin: 0;
-    font-family: "Fredoka", system-ui, sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* background gradient, pinned to the screen so it never ends when you scroll */
-  body::after {
-    content: ""; position: fixed; inset: 0; height: 100lvh; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(circle at 20% 15%, #ffe1f0 0 18%, transparent 40%),
-      radial-gradient(circle at 85% 80%, #e7d8ff 0 20%, transparent 45%),
-      linear-gradient(160deg, #ffc2e2 0%, #f3c6ff 50%, #c9b2ff 100%);
-  }
-
-  /* comic halftone dots */
-  body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none;
-    background-image: radial-gradient(rgba(255,255,255,.55) 2px, transparent 2.5px);
-    background-size: 22px 22px;
-    mask-image: linear-gradient(to bottom, #000, transparent 70%);
-  }
-
-  .sparkles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
-  .sparkles span {
-    position: absolute; font-size: 22px; opacity: .8;
-    animation: twinkle 3s ease-in-out infinite;
-  }
-  @keyframes twinkle { 0%,100% { transform: scale(.7) rotate(0); opacity: .4 } 50% { transform: scale(1.15) rotate(20deg); opacity: 1 } }
-
-  main {
-    position: relative;
-    max-width: 900px; margin: 0 auto; min-height: 100vh; min-height: 100dvh;
-    padding: calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
-  }
-
-  header { text-align: center; }
-  .emblem {
-    width: 92px; height: 92px; margin: 0 auto 6px;
-    display: grid; place-items: center;
-    background: var(--gold);
-    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-    font-family: "Luckiest Guy", cursive; font-size: 40px; color: var(--hot);
-    padding-top: 10px;
-    filter: drop-shadow(3px 4px 0 var(--purple));
-    animation: bob 2.6s ease-in-out infinite;
-  }
-  @keyframes bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
-
-  h1 {
-    margin: 0;
-    font-family: "Luckiest Guy", cursive; font-weight: 400;
-    font-size: clamp(44px, 10vw, 84px); line-height: .95; letter-spacing: 1px;
-    color: #fff;
-    -webkit-text-stroke: 3px var(--hot);
-    paint-order: stroke fill;
-    text-shadow: 5px 5px 0 var(--purple);
-    transform: rotate(-2deg);
-  }
-  .ribbon {
-    display: inline-block; margin-top: 12px;
-    background: var(--hot); color: #fff;
-    font-family: "Luckiest Guy", cursive; font-size: clamp(20px, 4.5vw, 30px); letter-spacing: 1px;
-    padding: 8px 26px 4px;
-    clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
-    transform: rotate(1.5deg);
-  }
-
-  /* the scenario card: comic burst */
-  .stage { position: relative; width: 100%; display: grid; place-items: center; padding: 56px 0; isolation: isolate; }
-  .burst {
-    position: absolute; inset: 0; margin: auto; width: min(820px, 100%); z-index: -1;
-    background: var(--gold);
-    clip-path: polygon(50% 0%, 57% 13%, 70% 3%, 72% 18%, 88% 12%, 83% 28%, 100% 30%, 89% 42%, 99% 56%, 85% 61%, 92% 78%, 75% 75%, 72% 93%, 60% 82%, 50% 100%, 41% 83%, 27% 95%, 26% 77%, 9% 82%, 15% 64%, 0% 56%, 11% 44%, 1% 29%, 18% 27%, 13% 10%, 30% 17%, 33% 2%, 43% 14%);
-    opacity: .9;
-    transition: transform .4s cubic-bezier(.3,1.6,.5,1);
-  }
-  .card {
-    position: relative; z-index: 1;
-    width: min(660px, 86%);
-    background: var(--cream);
-    border: 5px solid var(--ink);
-    border-radius: 28px;
-    box-shadow: 8px 8px 0 var(--purple);
-    padding: 22px 24px 24px;
-    text-align: center;
-  }
-  .card .ohno {
-    font-family: "Luckiest Guy", cursive; font-size: 22px; letter-spacing: 2px;
-    color: var(--hot); margin-bottom: 4px;
-  }
-  .card .emoji { font-size: clamp(72px, 12vw, 110px); line-height: 1.1; }
-  .card .text { font-size: clamp(24px, 5vw, 42px); font-weight: 700; line-height: 1.2; margin: 8px 0 12px; }
-  .card .hint {
-    display: inline-block; font-size: clamp(16px, 2.5vw, 20px); font-weight: 500;
-    background: #f1e6ff; color: var(--purple);
-    border-radius: 999px; padding: 6px 14px;
-  }
-  .pop { animation: pop .45s cubic-bezier(.3,1.7,.5,1); }
-  @keyframes pop { 0% { transform: scale(.6) rotate(-6deg); opacity: 0 } 100% { transform: none; opacity: 1 } }
-  .burst.spin { transform: rotate(8deg) scale(1.06); }
-
-  .controls { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-  button {
-    font-family: "Luckiest Guy", cursive; letter-spacing: 1px;
-    border: 4px solid var(--ink); border-radius: 999px; cursor: pointer;
-    box-shadow: 0 7px 0 var(--ink);
-    transition: transform .08s, box-shadow .08s;
-  }
-  button { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-  button:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ink); }
-  button:focus-visible { outline: 4px solid var(--gold); outline-offset: 4px; }
-  .go {
-    font-size: clamp(28px, 6vw, 40px); padding: 18px 40px 12px;
-    color: #fff; background: linear-gradient(180deg, #ff6fb5, var(--hot));
-  }
-  .done { font-size: 22px; padding: 14px 24px 9px; background: var(--gold); color: var(--ink); }
-  .speak { font-size: 22px; padding: 12px 18px 8px; background: #fff; color: var(--ink); }
-
-  footer a { color: inherit; }
-  footer { font-size: 14px; color: var(--purple); opacity: .8; text-align: center; }
-
-  .confetti { position: fixed; top: -20px; font-size: 26px; pointer-events: none; animation: fall linear forwards; z-index: 10; }
-  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
-
-  /* phones */
-  @media (max-width: 560px) {
-    main { gap: 16px; justify-content: space-between; }
-    .emblem { width: 64px; height: 64px; font-size: 28px; padding-top: 7px; }
-    .stage { padding: 30px 0; }
-    .card { width: 94%; padding: 16px 16px 18px; border-width: 4px; box-shadow: 6px 6px 0 var(--purple); }
-    .controls { width: 100%; }
-    .go { width: 100%; padding: 22px 12px 16px; }
-    .controls { flex-wrap: nowrap; align-items: center; gap: 10px; }
-    .done { flex: 1; white-space: nowrap; font-size: 20px; padding: 14px 10px 9px; }
-    .speak { flex: none; width: 58px; height: 58px; padding: 4px 0 0; font-size: 22px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="sparkles" id="sparkles" aria-hidden="true"></div>
 
-<main>
+<main id="main">
+  <button class="gear" id="gear" aria-label="Settings">⚙️</button>
+
   <header>
-    <div class="emblem" aria-hidden="true">L</div>
-    <h1>Super Lilah</h1>
-    <div class="ribbon">to the rescue!</div>
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 40 64"><polygon points="26,2 3,36 17,36 11,62 37,26 23,26 30,2" fill="#fff" stroke="#3b0a55" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    </div>
+    <h1><span class="small">To the</span> Rescue!</h1>
+    <div class="team" id="team" aria-label="Heroes playing"></div>
   </header>
 
   <div class="stage">
     <div class="burst" id="burst" aria-hidden="true"></div>
     <div class="card" id="card" aria-live="polite">
-      <div class="ohno" id="ohno">Ready, hero?</div>
-      <div class="emoji" id="emoji">🦸‍♀️</div>
+      <div class="ohno" id="ohno">Ready, heroes?</div>
+      <div class="calling" id="calling"></div>
+      <div class="emoji" id="emoji">🦸</div>
       <div class="text" id="text">Press the button to find out what happened!</div>
-      <div class="hint" id="hint">Super Lilah is ready!</div>
+      <div class="where" id="where"></div>
+      <div class="hint" id="hint">The heroes are ready!</div>
     </div>
   </div>
 
@@ -203,113 +54,76 @@
   <footer><span id="count"></span></footer>
 </main>
 
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="sheet-bar">
+    <h2 id="sheet-title">⚙️ Settings</h2>
+    <button class="btn-done" id="sheet-done">Done ✓</button>
+  </div>
+  <div class="sheet-body">
+    <p class="voice-note" id="voice-note">📱 = no recorded voice yet, so the phone's own voice says that word.</p>
+
+    <div class="panel">
+      <h3>🦸 Heroes</h3>
+      <p class="note">Tap a hero to change them. Switch off anyone who isn't playing today.</p>
+      <ul class="hero-list" id="hero-list"></ul>
+      <button class="btn btn-primary btn-wide" id="add-hero">＋ Add hero</button>
+    </div>
+
+    <div class="panel">
+      <h3>🎲 Play mode</h3>
+      <div class="seg mode-seg" role="radiogroup" aria-label="Play mode" id="mode-seg">
+        <button role="radio" data-mode="together"><span class="big">🤝</span><span class="lbl"><b>Together</b><small>Every hero is called each time</small></span></button>
+        <button role="radio" data-mode="turns"><span class="big">🔄</span><span class="lbl"><b>Take turns</b><small>One hero each time, taking turns</small></span></button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>🆘 Who needs help</h3>
+      <p class="note">Toys, pets and people the heroes rescue.</p>
+      <div class="chips" id="friend-chips"></div>
+      <form class="add-row" id="friend-form" autocomplete="off">
+        <input class="inp" id="friend-input" placeholder="Add someone, like Elsa" autocapitalize="words" enterkeyhint="done" maxlength="40">
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+      <div class="field-label">Quick add</div>
+      <div class="chips" id="friend-quick"></div>
+    </div>
+
+    <div class="panel">
+      <h3>🏠 Places</h3>
+      <p class="note">Where the heroes fly to. Each house keeps its own list.</p>
+      <div class="chips house-tabs" role="radiogroup" aria-label="House" id="house-tabs"></div>
+      <form class="inline-form" id="house-form" autocomplete="off" hidden>
+        <input class="inp" id="house-input" autocapitalize="words" enterkeyhint="done" maxlength="30">
+        <button class="btn btn-primary" type="submit" id="house-save">Save</button>
+        <button class="btn" type="button" id="house-cancel">Cancel</button>
+      </form>
+      <div class="house-tools" id="house-tools">
+        <button class="btn" type="button" id="house-rename">✏️ Rename</button>
+        <button class="btn btn-danger" type="button" id="house-delete">🗑️ Delete house</button>
+      </div>
+      <div class="chips" id="place-chips"></div>
+      <form class="add-row" id="place-form" autocomplete="off">
+        <input class="inp" id="place-input" placeholder="Add a place, like playroom" autocapitalize="none" enterkeyhint="done" maxlength="40">
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+      <div class="preview" id="place-preview"></div>
+      <div class="field-label">Quick add</div>
+      <div class="chips" id="place-quick"></div>
+    </div>
+
+    <div class="panel reset-panel">
+      <h3>↩️ Start over</h3>
+      <p class="note">Puts back Super Lilah, Spider Micah and all the starting lists.</p>
+      <button class="btn btn-danger btn-wide" id="reset">Reset everything</button>
+    </div>
+
+    <button class="btn btn-primary btn-wide" id="sheet-done-2">Done, let's play! ✓</button>
+  </div>
+</section>
+
 <script src="scenarios.js"></script>
-<script>
-  const $ = (id) => document.getElementById(id);
-  const recent = [];
-  let current = null;
-
-  $("count").textContent = `${countScenarios().toLocaleString()} adventures`;
-
-  // background sparkles
-  const glyphs = ["✨", "⭐", "💖", "🌟", "💜"];
-  for (let i = 0; i < 18; i++) {
-    const s = document.createElement("span");
-    s.textContent = glyphs[i % glyphs.length];
-    s.style.left = Math.random() * 100 + "%";
-    s.style.top = Math.random() * 100 + "%";
-    s.style.animationDelay = (Math.random() * 3) + "s";
-    $("sparkles").appendChild(s);
-  }
-
-  function next() {
-    // avoid repeating anything from the last 40 picks
-    let s, tries = 0;
-    do { s = makeScenario(); } while (recent.includes(s.text) && ++tries < 50);
-    recent.push(s.text);
-    if (recent.length > 40) recent.shift();
-    current = s;
-
-    $("ohno").textContent = s.opener;
-    $("emoji").textContent = s.emoji;
-    $("text").textContent = s.text;
-    $("hint").textContent = "Mission: " + s.hint;
-    play([s.opener, s.text, s.hint]);
-
-    const card = $("card");
-    card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
-    $("burst").classList.toggle("spin");
-  }
-
-  function celebrate() {
-    const bits = ["⭐", "💖", "🌟", "✨", "🦸‍♀️", "🎉", "💜"];
-    for (let i = 0; i < 40; i++) {
-      const c = document.createElement("div");
-      c.className = "confetti";
-      c.textContent = bits[i % bits.length];
-      c.style.left = Math.random() * 100 + "vw";
-      c.style.animationDuration = (1.8 + Math.random() * 1.8) + "s";
-      c.style.animationDelay = (Math.random() * .4) + "s";
-      document.body.appendChild(c);
-      setTimeout(() => c.remove(), 4500);
-    }
-    $("ohno").textContent = cheer;
-    $("emoji").textContent = "🏆";
-    const cheer = pick(CHEERS), praise = pick(PRAISE);
-    $("text").textContent = praise;
-    $("hint").textContent = "💖 Mission complete! 💖";
-    play([cheer, praise]);
-  }
-
-  // Voice: plays pre-recorded clips from audio/<id>.mp3, one after another.
-  const player = new Audio();
-  let playlist = [];
-  let muted = false;
-  try { muted = localStorage.getItem("lilah-muted") === "1"; } catch {}
-
-  function play(lines) {
-    playlist = muted ? [] : [...lines];
-    playNext();
-  }
-  function playNext() {
-    player.pause();
-    const line = playlist.shift();
-    if (!line) return;
-    player.src = `audio/${audioId(line)}.mp3`;
-    player.play().catch(() => {});
-  }
-  player.addEventListener("ended", () => setTimeout(playNext, 300));
-  player.addEventListener("error", playNext); // skip a missing clip
-
-  function showMute() {
-    $("mute").textContent = muted ? "🔕" : "🔔";
-    $("mute").setAttribute("aria-label", muted ? "Turn voice on" : "Turn voice off");
-  }
-  showMute();
-
-  // Hide the voice buttons until the clips are recorded and pushed.
-  fetch(`audio/${audioId(OPENERS[0])}.mp3`, { method: "HEAD" })
-    .then((r) => { if (!r.ok) throw 0; })
-    .catch(() => { $("speak").hidden = true; $("mute").hidden = true; });
-
-  $("go").addEventListener("click", next);
-  $("done").addEventListener("click", celebrate);
-  $("speak").addEventListener("click", () => {
-    if (!current) return;
-    const wasMuted = muted; muted = false;
-    play([current.opener, current.text, current.hint]);
-    muted = wasMuted;
-  });
-  $("mute").addEventListener("click", () => {
-    muted = !muted;
-    try { localStorage.setItem("lilah-muted", muted ? "1" : "0"); } catch {}
-    if (muted) play([]);
-    showMute();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.target.tagName === "BUTTON") return; // let focused buttons handle their own keys
-    if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); next(); }
-  });
-</script>
+<script src="emoji.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

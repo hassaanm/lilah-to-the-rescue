@@ -1,4 +1,6 @@
-"""Records every line the app speaks with Kokoro into audio/<id>.mp3.
+"""Records every line the app speaks with Kokoro into audio/<id>.mp3 (id = audioId(text)).
+The voice is given sayAs(text), so respellings like "Dyno" never change the file name.
+Also writes audio/manifest.json, the list of clip ids the app can play.
 
 Skips clips that already exist and deletes clips no line uses, so rerun it after editing scenarios.
 Usage (from the repo root): .venv/bin/python tools/record.py
@@ -23,7 +25,7 @@ def init():
 
 def record(item):
     import soundfile as sf
-    audio, rate = kokoro.create(item["text"], voice=VOICE, speed=SPEED, lang="en-us")
+    audio, rate = kokoro.create(item["say"], voice=VOICE, speed=SPEED, lang="en-us")
     with tempfile.NamedTemporaryFile(suffix=".wav") as wav:
         sf.write(wav.name, audio, rate)
         subprocess.run(["lame", "--quiet", "-m", "m", "-b", "40", "--resample", "22.05",
@@ -36,7 +38,7 @@ if __name__ == "__main__":
     import re
     from kokoro_onnx import Kokoro
     checker = Kokoro("tools/models/kokoro-v1.0.onnx", "tools/models/voices-v1.0.bin")
-    words = {w for l in lines for w in re.findall(r"[A-Za-z][A-Za-z'-]*", l["text"])}
+    words = {w for l in lines for w in re.findall(r"[A-Za-z][A-Za-z'-]*", l["say"])}
     spelled = sorted(w for w in words if re.search(r"eɪtʃ|ˌɛs|ˌɑːɹ|ˌiːˌ", checker.tokenizer.phonemize(w, "en-us")))
     if spelled:
         print("WARNING: these words will be spelled out letter by letter:", spelled, flush=True)
@@ -53,4 +55,9 @@ if __name__ == "__main__":
     stale = [f for f in OUT.glob("*.mp3") if f.name not in keep]
     for f in stale:
         f.unlink()
-    print(f"Done. Removed {len(stale)} unused clips.", flush=True)
+    missing = [l["text"] for l in lines if not (OUT / f"{l['id']}.mp3").exists()]
+    if missing:
+        raise SystemExit(f"{len(missing)} clips are missing, for example {missing[:3]}")
+    ids = sorted(l["id"] for l in lines)
+    (OUT / "manifest.json").write_text(json.dumps(ids, separators=(",", ":")) + "\n")
+    print(f"Done. Removed {len(stale)} unused clips. Wrote audio/manifest.json with {len(ids)} ids.", flush=True)
