@@ -36,7 +36,7 @@ const MISSIONS = [
       "There's a teeny tiny fire by the {spot}!",
       "Smoke is coming out of the {room}!",
     ],
-    hint: "Spray the super water hose! Pshhhhh!",
+    hint: "Spray the super water hose! Splash, splash!",
   },
   {
     emoji: "👾",
@@ -115,7 +115,7 @@ const MISSIONS = [
     emoji: "🥶",
     say: [
       "{friend} is freezing cold in the {room}!",
-      "Brrr! {friend} is shivering by the {spot}!",
+      "{friend} is cold and shivering by the {spot}!",
     ],
     hint: "Bring a warm blanket and tuck them in!",
   },

@@ -32,6 +32,16 @@ def record(item):
 
 if __name__ == "__main__":
     lines = json.loads(subprocess.run(["node", "tools/lines.mjs"], capture_output=True, text=True, check=True).stdout)
+    # Warn about words Kokoro would spell out letter by letter (like "Pshhhhh" or "Brrr").
+    import re
+    from kokoro_onnx import Kokoro
+    checker = Kokoro("tools/models/kokoro-v1.0.onnx", "tools/models/voices-v1.0.bin")
+    words = {w for l in lines for w in re.findall(r"[A-Za-z][A-Za-z'-]*", l["text"])}
+    spelled = sorted(w for w in words if re.search(r"eɪtʃ|ˌɛs|ˌɑːɹ|ˌiːˌ", checker.tokenizer.phonemize(w, "en-us")))
+    if spelled:
+        print("WARNING: these words will be spelled out letter by letter:", spelled, flush=True)
+    del checker
+
     OUT.mkdir(exist_ok=True)
     todo = [l for l in lines if not (OUT / f"{l['id']}.mp3").exists()]
     print(f"{len(lines)} lines, {len(todo)} to record with {VOICE}", flush=True)
