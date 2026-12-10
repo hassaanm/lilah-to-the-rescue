@@ -192,7 +192,7 @@
     <button class="speak" id="mute" aria-label="Turn voice off">🔔</button>
   </div>
 
-  <footer><span id="count"></span> · <a href="samples.html">voice samples</a></footer>
+  <footer><span id="count"></span></footer>
 </main>
 
 <script src="scenarios.js"></script>
@@ -222,11 +222,11 @@
     if (recent.length > 40) recent.shift();
     current = s;
 
-    $("ohno").textContent = "🚨 Emergency! 🚨";
+    $("ohno").textContent = s.opener;
     $("emoji").textContent = s.emoji;
     $("text").textContent = s.text;
     $("hint").textContent = "Mission: " + s.hint;
-    play([s.text, s.hint]);
+    play([s.opener, s.text, s.hint]);
 
     const card = $("card");
     card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
@@ -245,11 +245,12 @@
       document.body.appendChild(c);
       setTimeout(() => c.remove(), 4500);
     }
-    $("ohno").textContent = "You did it!";
+    $("ohno").textContent = cheer;
     $("emoji").textContent = "🏆";
-    $("text").textContent = "Super Lilah saved the day!";
-    $("hint").textContent = "Thank you, Super Lilah! 💖";
-    play([CELEBRATE_LINE]);
+    const cheer = pick(CHEERS), praise = pick(PRAISE);
+    $("text").textContent = praise;
+    $("hint").textContent = "💖 Mission complete! 💖";
+    play([cheer, praise]);
   }
 
   // Voice: plays pre-recorded clips from audio/<id>.mp3, one after another.
@@ -269,7 +270,7 @@
     player.src = `audio/${audioId(line)}.mp3`;
     player.play().catch(() => {});
   }
-  player.addEventListener("ended", () => setTimeout(playNext, 450));
+  player.addEventListener("ended", () => setTimeout(playNext, 300));
   player.addEventListener("error", playNext); // skip a missing clip
 
   function showMute() {
@@ -279,7 +280,7 @@
   showMute();
 
   // Hide the voice buttons until the clips are recorded and pushed.
-  fetch(`audio/${audioId(CELEBRATE_LINE)}.mp3`, { method: "HEAD" })
+  fetch(`audio/${audioId(OPENERS[0])}.mp3`, { method: "HEAD" })
     .then((r) => { if (!r.ok) throw 0; })
     .catch(() => { $("speak").hidden = true; $("mute").hidden = true; });
 
@@ -288,7 +289,7 @@
   $("speak").addEventListener("click", () => {
     if (!current) return;
     const wasMuted = muted; muted = false;
-    play([current.text, current.hint]);
+    play([current.opener, current.text, current.hint]);
     muted = wasMuted;
   });
   $("mute").addEventListener("click", () => {

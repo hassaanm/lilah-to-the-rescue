@@ -32,18 +32,18 @@ const MISSIONS = [
   {
     emoji: "🔥",
     say: [
-      "Oh no! The {spot} is on fire!",
-      "Oh no! There's a teeny tiny fire by the {spot}!",
-      "Oh no! Smoke is coming out of the {room}!",
+      "The {spot} is on fire!",
+      "There's a teeny tiny fire by the {spot}!",
+      "Smoke is coming out of the {room}!",
     ],
     hint: "Spray the super water hose! Pshhhhh!",
   },
   {
     emoji: "👾",
     say: [
-      "Oh no! There's a {kind} monster in the {room}!",
-      "Oh no! A {kind} monster is hiding behind the {spot}!",
-      "Oh no! A {kind} monster is sitting on the {spot}!",
+      "There's a {kind} monster in the {room}!",
+      "A {kind} monster is hiding behind the {spot}!",
+      "A {kind} monster is sitting on the {spot}!",
     ],
     extra: { kind: ["silly", "grumpy", "sneaky", "stinky", "giggly", "fuzzy", "purple", "noisy", "wiggly", "tickly"] },
     hint: "Zap it with super powers and say \"GO AWAY, MONSTER!\"",
@@ -51,9 +51,9 @@ const MISSIONS = [
   {
     emoji: "🩹",
     say: [
-      "Oh no! {friend} has an ouchie on the {body}!",
-      "Oh no! {friend} bumped the {body} on the {spot}!",
-      "Oh no! {friend} fell down in the {room} and has an ouchie!",
+      "{friend} has an ouchie on the {body}!",
+      "{friend} bumped the {body} on the {spot}!",
+      "{friend} fell down in the {room} and has an ouchie!",
     ],
     extra: { body: ["knee", "elbow", "tummy", "nose", "toe", "finger", "head", "tail"] },
     hint: "Kiss it better and give a pretend band-aid!",
@@ -61,8 +61,8 @@ const MISSIONS = [
   {
     emoji: "💧",
     say: [
-      "Oh no! {liquid} spilled on the floor by the {spot}!",
-      "Oh no! {liquid} is all over the {room} floor!",
+      "{liquid} spilled on the floor by the {spot}!",
+      "{liquid} is all over the {room} floor!",
     ],
     extra: { liquid: ["Water", "Milk", "Juice", "Rainbow paint", "Bubble soap", "Chocolate milk", "Pink lemonade"] },
     hint: "Wipe it up! Wipe, wipe, wipe!",
@@ -70,26 +70,26 @@ const MISSIONS = [
   {
     emoji: "🆘",
     say: [
-      "Oh no! {friend} is stuck under the {spot}!",
-      "Oh no! {friend} is stuck on top of the {spot}!",
-      "Oh no! {friend} is stuck in the {room} and can't get out!",
+      "{friend} is stuck under the {spot}!",
+      "{friend} is stuck on top of the {spot}!",
+      "{friend} is stuck in the {room} and can't get out!",
     ],
     hint: "Use super strength to pull them out! Heave-ho!",
   },
   {
     emoji: "😢",
     say: [
-      "Oh no! {friend} is sad and needs a big hug!",
-      "Oh no! {friend} is crying in the {room}!",
-      "Oh no! {friend} is lonely by the {spot}!",
+      "{friend} is sad and needs a big hug!",
+      "{friend} is crying in the {room}!",
+      "{friend} is lonely by the {spot}!",
     ],
     hint: "Give the biggest, squeeziest super hug!",
   },
   {
     emoji: "🔎",
     say: [
-      "Oh no! {friend} lost their {item}! Maybe it's near the {spot}?",
-      "Oh no! {friend}'s {item} is missing from the {room}!",
+      "{friend} lost their {item}! Maybe it's near the {spot}?",
+      "{friend}'s {item} is missing from the {room}!",
     ],
     extra: { item: ["blankie", "shoe", "hat", "sock", "binky", "crown", "cup", "favorite ball", "sunglasses", "snack"] },
     hint: "Search everywhere with super eyes and bring it back!",
@@ -97,8 +97,8 @@ const MISSIONS = [
   {
     emoji: "🐸",
     say: [
-      "Oh no! A {critter} got loose in the {room}!",
-      "Oh no! A {critter} is hopping around the {spot}!",
+      "A {critter} got loose in the {room}!",
+      "A {critter} is hopping around the {spot}!",
     ],
     extra: { critter: ["bouncy frog", "wiggly worm", "runaway bunny", "baby duck", "silly chicken", "little ladybug", "zoomy puppy", "baby penguin"] },
     hint: "Catch it gently and take it home!",
@@ -106,121 +106,136 @@ const MISSIONS = [
   {
     emoji: "🌧️",
     say: [
-      "Oh no! It's raining inside the {room}!",
-      "Oh no! A rain cloud is stuck over the {spot}!",
+      "It's raining inside the {room}!",
+      "A rain cloud is stuck over the {spot}!",
     ],
     hint: "Blow the rain cloud away! Whoooosh!",
   },
   {
     emoji: "🥶",
     say: [
-      "Oh no! {friend} is freezing cold in the {room}!",
-      "Oh no! Brrr! {friend} is shivering by the {spot}!",
+      "{friend} is freezing cold in the {room}!",
+      "Brrr! {friend} is shivering by the {spot}!",
     ],
     hint: "Bring a warm blanket and tuck them in!",
   },
   {
     emoji: "🌙",
     say: [
-      "Oh no! {friend} can't fall asleep!",
-      "Oh no! {friend} had a bad dream in the {room}!",
+      "{friend} can't fall asleep!",
+      "{friend} had a bad dream in the {room}!",
     ],
     hint: "Sing a lullaby and pat-pat-pat them to sleep!",
   },
   {
     emoji: "🍪",
     say: [
-      "Oh no! {friend} is sooo hungry!",
-      "Oh no! {friend}'s tummy is rumbling in the {room}!",
+      "{friend} is sooo hungry!",
+      "{friend}'s tummy is rumbling in the {room}!",
     ],
     hint: "Cook a pretend snack and feed them!",
   },
   {
     emoji: "🧸",
     say: [
-      "Oh no! Toys are all over the {spot}!",
-      "Oh no! The {room} is a big messy mess!",
+      "Toys are all over the {spot}!",
+      "The {room} is a big messy mess!",
     ],
     hint: "Super speed clean-up! Zoom zoom zoom!",
   },
   {
     emoji: "🌋",
     say: [
-      "Oh no! The floor turned into lava! Get to the {spot}!",
-      "Oh no! The {room} floor is hot lava!",
+      "The floor turned into lava! Get to the {spot}!",
+      "The {room} floor is hot lava!",
     ],
     hint: "Jump to safety and rescue {friend} too!",
   },
   {
     emoji: "🎈",
     say: [
-      "Oh no! {friend}'s balloon is floating away in the {room}!",
-      "Oh no! A balloon is stuck up high above the {spot}!",
+      "{friend}'s balloon is floating away in the {room}!",
+      "A balloon is stuck up high above the {spot}!",
     ],
     hint: "Super jump and grab it!",
   },
   {
     emoji: "🫧",
     say: [
-      "Oh no! Bubbles are filling up the {room}!",
-      "Oh no! A giant bubble trapped {friend} by the {spot}!",
+      "Bubbles are filling up the {room}!",
+      "A giant bubble trapped {friend} by the {spot}!",
     ],
     hint: "Pop, pop, pop all the bubbles!",
   },
   {
     emoji: "🦹",
     say: [
-      "Oh no! The Cookie Thief is sneaking into the {room}!",
-      "Oh no! The Sock Snatcher took {friend}'s socks!",
-      "Oh no! The Tickle Bandit is hiding by the {spot}!",
+      "The Cookie Thief is sneaking into the {room}!",
+      "The Sock Snatcher took {friend}'s socks!",
+      "The Tickle Bandit is hiding by the {spot}!",
     ],
     hint: "Chase the bad guy and save the day!",
   },
   {
     emoji: "🕷️",
     say: [
-      "Oh no! A tiny spider is scaring {friend} in the {room}!",
-      "Oh no! A buzzy bee flew into the {room}!",
+      "A tiny spider is scaring {friend} in the {room}!",
+      "A buzzy bee flew into the {room}!",
     ],
     hint: "Gently help it back outside. Bye-bye, buggy!",
   },
   {
     emoji: "🎵",
     say: [
-      "Oh no! The music stopped and {friend} needs a dance partner!",
-      "Oh no! {friend} forgot how to dance!",
+      "The music stopped and {friend} needs a dance partner!",
+      "{friend} forgot how to dance!",
     ],
     hint: "Do a super dance! Wiggle, wiggle, spin!",
   },
   {
     emoji: "⭐",
     say: [
-      "Oh no! A star fell out of the sky into the {room}!",
-      "Oh no! The moon is lost and hiding by the {spot}!",
+      "A star fell out of the sky into the {room}!",
+      "The moon is lost and hiding by the {spot}!",
     ],
     hint: "Find it and fly it back up into the sky!",
   },
   {
     emoji: "🤧",
     say: [
-      "Oh no! {friend} has the sniffles!",
-      "Oh no! {friend} has a tummy ache in the {room}!",
+      "{friend} has the sniffles!",
+      "{friend} has a tummy ache in the {room}!",
     ],
     hint: "Be the doctor! Check their heartbeat and give pretend medicine.",
   },
   {
     emoji: "🌱",
     say: [
-      "Oh no! The plants are thirsty in the {room}!",
-      "Oh no! A flower is drooping by the {spot}!",
+      "The plants are thirsty in the {room}!",
+      "A flower is drooping by the {spot}!",
     ],
     hint: "Water them! Drip, drip, drip!",
   },
 ];
 
+// The first thing Daddy says. One is picked at random for each scenario.
+const OPENERS = [
+  "Oh no!", "Uh oh!", "Help!", "Quick, Super Lilah!", "Super Lilah, come quick!",
+  "Emergency!", "Oh my goodness!", "Yikes!", "Super Lilah, we need you!",
+];
+
+// Said when Daddy taps "Mission done!": a random cheer, then a random praise line.
+const CHEERS = ["Hurray!", "Yay!", "Wow!", "Amazing!", "You did it!"];
+const PRAISE = [
+  "Super Lilah saved the day!",
+  "Great job, superhero!",
+  "Super Lilah to the rescue!",
+  "Thank you, Super Lilah!",
+  "Everyone is safe now!",
+];
+
 // Other lines the app speaks (also recorded).
-const CELEBRATE_LINE = "Hooray! Super Lilah saved the day!";
-const EXTRA_LINES = [CELEBRATE_LINE];
+const EXTRA_LINES = [...OPENERS, ...CHEERS, ...PRAISE];
 
 // ---- builder (no need to edit below) ----
 
@@ -238,6 +253,7 @@ function makeScenario() {
   for (const [key, list] of Object.entries(mission.extra || {})) words[key] = pick(list);
   return {
     emoji: mission.emoji,
+    opener: pick(OPENERS),
     text: fill(pick(mission.say), words),
     hint: fill(mission.hint, words),
   };
