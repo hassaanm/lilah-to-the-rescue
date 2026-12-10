@@ -143,7 +143,6 @@
 
   footer a { color: inherit; }
   footer { font-size: 14px; color: var(--purple); opacity: .8; text-align: center; }
-  kbd { font-family: inherit; background: #fff8; border-radius: 6px; padding: 1px 6px; }
 
   .confetti { position: fixed; top: -20px; font-size: 26px; pointer-events: none; animation: fall linear forwards; z-index: 10; }
   @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
@@ -158,8 +157,6 @@
     .go { width: 100%; padding: 22px 12px 16px; }
     .done { flex: 1; }
   }
-  /* no keyboard on touch screens */
-  @media (hover: none) { .kbd-hint { display: none; } }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -195,7 +192,7 @@
     <button class="speak" id="mute" aria-label="Turn voice off">🔔</button>
   </div>
 
-  <footer><span id="count"></span><span class="kbd-hint"> · press <kbd>space</kbd> for a new one</span> · <a href="samples.html">voice samples</a></footer>
+  <footer><span id="count"></span> · <a href="samples.html">voice samples</a></footer>
 </main>
 
 <script src="scenarios.js"></script>
