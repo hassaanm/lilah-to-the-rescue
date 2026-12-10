@@ -2,7 +2,7 @@
 The voice is given sayAs(text), so respellings like "Dyno" never change the file name.
 Also writes audio/manifest.json, the list of clip ids the app can play.
 
-Skips clips that already exist and deletes clips no line uses, so rerun it after editing scenarios.
+Trims silence at both ends. Skips clips that already exist and deletes clips no line uses, so rerun it after editing scenarios.
 Usage (from the repo root): .venv/bin/python tools/record.py
 Options: VOICE=af_bella SPEED=0.9 WORKERS=4
 """
@@ -23,9 +23,20 @@ def init():
     kokoro = Kokoro("tools/models/kokoro-v1.0.onnx", "tools/models/voices-v1.0.bin")
 
 
+def trim(audio, rate, pad=0.03):
+    """Cut the silence Kokoro leaves before and after the words, keeping a short pad."""
+    import numpy as np
+    loud = np.flatnonzero(np.abs(audio) > 0.01)
+    if not len(loud):
+        return audio
+    p = int(pad * rate)
+    return audio[max(0, loud[0] - p): loud[-1] + p]
+
+
 def record(item):
     import soundfile as sf
     audio, rate = kokoro.create(item["say"], voice=VOICE, speed=SPEED, lang="en-us")
+    audio = trim(audio, rate)
     with tempfile.NamedTemporaryFile(suffix=".wav") as wav:
         sf.write(wav.name, audio, rate)
         subprocess.run(["lame", "--quiet", "-m", "m", "-b", "40", "--resample", "22.05",

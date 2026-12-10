@@ -88,7 +88,7 @@
     const player = new Audio();
     player.preload = "auto";
     const tts = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function" ? window.speechSynthesis : null;
-    const GAP = 280, HERO_GAP = 110;
+    const GAP = 150, HERO_GAP = 60;
     let ids = new Set();
     let manifest = "loading"; // "loading" | "ok" | "failed"
     let queue = [], token = 0, current = null, timer = 0, watchdog = 0;

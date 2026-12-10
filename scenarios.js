@@ -334,8 +334,10 @@
     const place = places.length ? `${pick(PLACE_VARIANTS)} ${pick(places)}!` : null;
     const opener = pick(poolFor(OPENERS, heroes.length));
 
+    // Only "Take turns" says the hero's name, so the kids hear whose turn it is.
+    // "Together" skips the names: the chips and colors already show them, and it keeps each tap short.
     const speak = [opener];
-    for (const h of heroes) speak.push(heroCall(h));
+    if (s.mode === "turns") for (const h of heroes) speak.push(heroCall(h));
     speak.push(problem);
     if (place) speak.push(place);
     speak.push(template.hint);

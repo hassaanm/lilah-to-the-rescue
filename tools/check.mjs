@@ -164,9 +164,13 @@ for (const [label, settings] of [["default settings", def], ["every suggestion",
     for (let i = 0; i < 5; i++) if (heroTitle(makeScenario(s, { turn: i }).heroes[0]) !== "Spider Micah") throw new Error("inactive hero called");
   });
   attempt("negative turn", () => makeScenario({ ...defaultSettings(), mode: "turns" }, { turn: -3 }));
-  attempt("together mode calls every active hero in order", () => {
+  attempt("together mode does not say hero names", () => {
     const s = makeScenario(defaultSettings(), {});
-    if (s.speak[1] !== "Super Lilah!" || s.speak[2] !== "Spider Micah!") throw new Error(s.speak.join("|"));
+    if (s.speak.some((t) => t === "Super Lilah!" || t === "Spider Micah!")) throw new Error(s.speak.join("|"));
+  });
+  attempt("turns mode says the one hero's name", () => {
+    const s = makeScenario({ ...defaultSettings(), mode: "turns" }, { turn: 1 });
+    if (s.speak[1] !== "Spider Micah!") throw new Error(s.speak.join("|"));
   });
 }
 
